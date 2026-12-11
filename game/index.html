@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #10141d; color: #e8e2d0;
+    font-family: Georgia, 'Times New Roman', serif; }
+  body { padding: 14px 18px 10px; }
+  header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  h1#title { margin: 0; font-size: 30px; letter-spacing: 3px; color: #f2c14e; }
+  .peak { font-family: 'Courier New', monospace; color: #7fb2d9; white-space: pre; line-height: 1; font-size: 13px; }
+  #meta { font-size: 17px; color: #cfd6e4; }
+  #meta .return { color: #ff9d5c; }
+  main { display: flex; gap: 18px; margin-top: 10px; align-items: flex-start; }
+  #left { flex: 0 0 auto; }
+  #map { margin: 0; padding: 12px 14px; background: #171d2a; border: 2px solid #3a465e;
+    border-radius: 8px; font-family: 'Courier New', monospace; font-size: 21px;
+    line-height: 1.18; letter-spacing: 2px; cursor: pointer; user-select: none; }
+  #status { margin-top: 8px; font-size: 18px; }
+  #status .hp { color: #8fe388; font-weight: bold; }
+  #log { margin-top: 6px; min-height: 74px; font-size: 16px; color: #b9c4d8; max-width: 560px; }
+  #panel { flex: 1 1 auto; min-width: 340px; background: #171d2a; border: 2px solid #3a465e;
+    border-radius: 8px; padding: 10px 16px 12px; font-size: 16.5px; line-height: 1.35; }
+  #panel h2 { margin: 10px 0 4px; font-size: 18px; color: #f2c14e; letter-spacing: 1px; }
+  #panel h2:first-child { margin-top: 2px; }
+  #panel p { margin: 3px 0; }
+  .clue { color: #9fd8c9; font-style: italic; }
+  .gearline.have { color: #e8e2d0; }
+  .gearline.missing { color: #8a94a8; }
+  .foename { color: #ff8a7a; }
+  .intent { color: #ffb199; }
+  .options { color: #ffe1a8; }
+  .keys, .legend, .quiet { color: #aab6cc; font-size: 15px; }
+  .cell.rock { color: #6b768c; } .cell.pine { color: #4f9e5f; }
+  .cell.trail { color: #565f73; } .cell.grass { color: #6f9e6a; }
+  .cell.ice { color: #9fd8ef; } .cell.scree { color: #c9a86a; }
+  .cell.bramble { color: #b06fc9; } .cell.chasm { color: #2c3e63; }
+  .cell.bridge { color: #d9a05b; } .cell.wind { color: #cfd6e4; }
+  .cell.exit { color: #f2c14e; font-weight: bold; }
+  .cell.home { color: #8fe388; font-weight: bold; }
+  .cell.gear { color: #ffd94d; font-weight: bold; }
+  .cell.item { color: #9fd8c9; font-weight: bold; }
+  .cell.foe { color: #ff8a7a; font-weight: bold; }
+  .cell.beast { color: #ff5252; font-weight: bold; font-size: 23px; }
+  .cell.player { color: #ffffff; background: #b8860b; font-weight: bold; border-radius: 3px; }
+  .cell.danger { background: #7a1f1f; color: #ffd9d0; }
+  .cell.dark { color: #171d2a; }
+  #banner { position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%);
+    width: min(720px, 92vw); background: rgba(16, 20, 29, 0.96); border: 3px solid #f2c14e;
+    border-radius: 10px; padding: 22px 30px; text-align: center; font-size: 19px; z-index: 5; }
+  #banner h1 { margin: 0 0 10px; color: #f2c14e; letter-spacing: 2px; font-size: 32px; }
+  #credits { margin-top: 10px; font-size: 13.5px; color: #7e8aa3; }
+</style>
+</head>
+<body>
+<header>
+  <div class="peak">   /\
+  /  \
+ / /\ \</div>
+  <h1 id="title">WHEN THE MOUNTAIN CALLS</h1>
+  <div id="meta"></div>
+</header>
+<main>
+  <section id="left">
+    <pre id="map" aria-label="ASCII map of the current region; you are @"></pre>
+    <div id="status"></div>
+    <div id="log" role="status" aria-live="polite"></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<div id="banner" hidden></div>
+<footer id="credits"></footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
